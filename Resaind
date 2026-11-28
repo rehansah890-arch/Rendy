@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Desainer</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,sans-serif;background:#fafafa;color:#111;padding:20px}
+  header{text-align:center;padding:30px 0}
+  h1{font-size:28px}
+  header p{color:#666;margin-top:8px}
+  nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+  nav button{border:1px solid #ccc;background:#fff;padding:8px 16px;border-radius:20px;font-size:14px}
+  nav button.aktif{background:#111;color:#fff;border-color:#111}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .kartu{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}
+  .kartu img{width:100%;height:180px;object-fit:cover;display:block}
+  .kartu div{padding:12px}
+  .kartu small{color:#888}
+  footer{text-align:center;margin-top:40px;padding:20px}
+  footer a{display:inline-block;background:#111;color:#fff;padding:12px 24px;border-radius:24px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nama Kamu</h1>
+  <p>UI/UX & Graphic Designer</p>
+</header>
+
+<nav id="filter">
+  <button class="aktif" data-k="semua">Semua</button>
+  <button data-k="uiux">UI/UX</button>
+  <button data-k="branding">Branding</button>
+  <button data-k="ilustrasi">Ilustrasi</button>
+</nav>
+
+<main class="grid" id="galeri"></main>
+
+<footer>
+  <a href="mailto:emailkamu@gmail.com">Hubungi Saya</a>
+</footer>
+
+<script>
+const proyek = [
+  {judul:"Aplikasi Belanja", k:"uiux", img:"https://picsum.photos/seed/a1/600/400"},
+  {judul:"Logo Kedai Kopi", k:"branding", img:"https://picsum.photos/seed/a2/600/400"},
+  {judul:"Poster Festival", k:"ilustrasi", img:"https://picsum.photos/seed/a3/600/400"},
+  {judul:"Dashboard Keuangan", k:"uiux", img:"https://picsum.photos/seed/a4/600/400"},
+  {judul:"Identitas Brand Bakery", k:"branding", img:"https://picsum.photos/seed/a5/600/400"},
+  {judul:"Karakter Maskot", k:"ilustrasi", img:"https://picsum.photos/seed/a6/600/400"}
+];
+const galeri = document.getElementById("galeri");
+function tampil(k){
+  galeri.innerHTML = proyek
+    .filter(p => k==="semua" || p.k===k)
+    .map(p => `<div class="kartu"><img src="${p.img}" alt="${p.judul}"><div><b>${p.judul}</b><br><small>${p.k}</small></div></div>`)
+    .join("");
+}
+document.querySelectorAll("#filter button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelector("#filter .aktif").classList.remove("aktif");
+    b.classList.add("aktif");
+    tampil(b.dataset.k);
+  };
+});
+tampil("semua");
+</script>
+</body>
+</html>
